@@ -1,16 +1,29 @@
-# This is a sample Python script.
+import sys
 
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+from stats import get_num_words
+from stats import count_words
+from stats import sort
 
 
-# Press the green button in the gutter to run the script.
+
+def get_book_text(path):
+    with open(path) as f:
+        return f.read()
+
+
+
 if __name__ == '__main__':
-    print_hi('PyCharm')
+    if len(sys.argv) < 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+    
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    path = sys.argv[1]
+
+    print(f"Found {get_num_words(get_book_text(path))} total words")
+    count_words = count_words(get_book_text(path))
+    dict = sort(count_words)
+    for key, value in dict.items():
+        if key.isalpha():
+            print(f"{key}: {value}")
+
